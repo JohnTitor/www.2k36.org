@@ -308,7 +308,7 @@ importers:
         version: 6.6.4
       markdown-it:
         specifier: ^15.0.0
-        version: 15.1.0
+        version: 15.1.1
       node-fetch:
         specifier: ^3.3.0
         version: 3.3.2
@@ -2306,8 +2306,8 @@ packages:
     resolution: {integrity: sha512-o5vL7aDWatOTX8LzaS1WMoaoxIiLRQJuIKKe2wAw6IeULDHaqbiqiggmx+pKvZDb1Sj+pE46Sn1T7lCqfFtg1Q==}
     engines: {node: '>=16'}
 
-  markdown-it@15.1.0:
-    resolution: {integrity: sha512-E6taz2PK9J4gjjLUWLEbUO3l6wnlxUMY4rD221N9SQgusthhVyumVewMFdH+qSnIvD6y4Gq5pcEpIhUCeVnsCQ==}
+  markdown-it@15.1.1:
+    resolution: {integrity: sha512-WFl3qzM6UE+l16RsKrMG36JkOZKNiKWqnhDvw5ImDyMyqsxYET5IZa8sl1q2I3kal99j+9MKi8xmvIaQ4DG2xg==}
     hasBin: true
 
   markdown-table@3.0.4:
@@ -5338,7 +5338,7 @@ snapshots:
 
   markdown-extensions@2.0.0: {}
 
-  markdown-it@15.1.0:
+  markdown-it@15.1.1:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
