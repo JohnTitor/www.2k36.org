@@ -305,7 +305,7 @@ importers:
         version: 2.16.2
       '@vercel/routing-utils':
         specifier: ^6.6.1
-        version: 6.6.4
+        version: 6.6.5
       markdown-it:
         specifier: ^15.0.0
         version: 15.2.0
@@ -1518,8 +1518,8 @@ packages:
   '@ungap/structured-clone@1.3.3':
     resolution: {integrity: sha512-60YRaenCQcVjYEKOcG824+DRGGIQ3VKErcBoAEDJZz5bKIs2ZG+X/H9Nk+Q6EVkwJk5QNApxbrc5QtBSwtrXAg==}
 
-  '@vercel/routing-utils@6.6.4':
-    resolution: {integrity: sha512-GKyPohh/5NeyM6wmjVpMlpnP8rp9DZkKW4If1k4sZQPt/EMJ5L2IrzWKhKfWBx9pif5ZTwRZMAnX6VfbIHstgQ==}
+  '@vercel/routing-utils@6.6.5':
+    resolution: {integrity: sha512-GSjA+4Go6Mv04HzHvMm8ZyzvTJqE5Poyg1gXe1gETyQtGJAZEd3Nft242gtxUIOBbM5qwibgRX1EdGYKDSgujg==}
 
   '@vercel/speed-insights@2.1.1':
     resolution: {integrity: sha512-gaaFVQ4Rv5IfuGU5qpvN1h+A+XvezAJZOMHAziapyWqLPzq3dmS+hUNeuAJcD55zUYAfrJIMTbSh39+xElp0+Q==}
@@ -4415,7 +4415,7 @@ snapshots:
 
   '@ungap/structured-clone@1.3.3': {}
 
-  '@vercel/routing-utils@6.6.4':
+  '@vercel/routing-utils@6.6.5':
     dependencies:
       path-to-regexp: 6.1.0
       path-to-regexp-updated: path-to-regexp@6.3.0
