@@ -24,8 +24,8 @@ const sortedTierAmounts = Object.keys(sponsorsByTier)
 <MainGridLayout title="Sponsors" description="Thank you to all my sponsors!">
 	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
 		<div class="card-base z-10 px-9 py-6 relative w-full">
-			<h1 class="text-4xl font-bold mb-6 dark:text-neutral-50 ">Sponsors</h1>
-			<p class="text-lg mb-6 opacity-80 dark:text-neutral-50 ">
+			<h1 class="text-4xl font-bold mb-6 dark:text-neutral-50">Sponsors</h1>
+			<p class="text-lg mb-6 opacity-80 dark:text-neutral-50">
 				Thank you to all my wonderful sponsors! Your support means a lot.
 			</p>
 
@@ -45,7 +45,8 @@ const sortedTierAmounts = Object.keys(sponsorsByTier)
 				return (
 					<div class="mb-10">
 						<h2 class="text-2xl font-semibold mb-4 dark:text-neutral-50">
-							{tierName} ({tierSponsors.length} {tierSponsors.length === 1 ? "sponsor" : "sponsors"})
+							{tierName} ({tierSponsors.length} {tierSponsors.length === 1 ? "sponsor" : "sponsors"}
+							)
 						</h2>
 						<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 							{tierSponsors.map((sponsor) => (
@@ -62,7 +63,9 @@ const sortedTierAmounts = Object.keys(sponsorsByTier)
 										loading="lazy"
 									/>
 									<div class="flex-1">
-										<div class="font-medium text-75 group-hover:text-(--primary) transition">{sponsor.name}</div>
+										<div class="font-medium text-75 group-hover:text-(--primary) transition">
+											{sponsor.name}
+										</div>
 										<div class="text-sm text-50 transition">@{sponsor.username}</div>
 									</div>
 								</a>

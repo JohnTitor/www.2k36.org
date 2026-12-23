@@ -26,9 +26,7 @@ interface Props {
 let { title, description, lang, setOGTypeArticle, ogImage } = Astro.props;
 
 const urlLocale =
-	Astro.url.pathname.startsWith("/en/") || Astro.url.pathname === "/en"
-		? "en"
-		: "ja";
+	Astro.url.pathname.startsWith("/en/") || Astro.url.pathname === "/en" ? "en" : "ja";
 
 // defines global css variables
 // why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
@@ -41,8 +39,7 @@ if (title) {
 	pageTitle = `${siteConfig.title}`;
 }
 
-const favicons: Favicon[] =
-	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
+const favicons: Favicon[] = siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
@@ -52,67 +49,71 @@ setI18nLocale(lang);
 const siteLang = lang.replace("_", "-");
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang={siteLang} class="bg-[var(--page-bg)] text-[14px] md:text-[16px]">
 	<head>
-
 		<title>{pageTitle}</title>
 
 		<meta charset="UTF-8" />
-		<meta name="description" content={description || pageTitle}>
-		<meta name="author" content={profileConfig.name}>
+		<meta name="description" content={description || pageTitle} />
+		<meta name="author" content={profileConfig.name} />
 
-		<meta property="og:site_name" content={siteConfig.title}>
-		<meta property="og:url" content={Astro.url}>
-		<meta property="og:title" content={pageTitle}>
-		<meta property="og:description" content={description || pageTitle}>
+		<meta property="og:site_name" content={siteConfig.title} />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description || pageTitle} />
 		{setOGTypeArticle ? (
-				<meta property="og:type" content="article" />
-				) : (
-				<meta property="og:type" content="website" />
-				)}
+			<meta property="og:type" content="article" />
+		) : (
+			<meta property="og:type" content="website" />
+		)}
 		{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.url).href} />}
 
-		<meta name="twitter:card" content="summary_large_image">
-		<meta property="twitter:url" content={Astro.url}>
-		<meta name="twitter:title" content={pageTitle}>
-		<meta name="twitter:description" content={description || pageTitle}>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description || pageTitle} />
 		{ogImage && <meta name="twitter:image" content={new URL(ogImage, Astro.url).href} />}
 
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-		{favicons.map(favicon => (
-			<link rel="icon"
-					href={favicon.src.startsWith('/') ? url(favicon.src) : favicon.src}
-					sizes={favicon.sizes}
+		<link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
+		{favicons.map((favicon) => (
+			<link
+				rel="icon"
+				href={favicon.src.startsWith("/") ? url(favicon.src) : favicon.src}
+				sizes={favicon.sizes}
 			/>
 		))}
-		<link rel="manifest" href={url('/site.webmanifest')} />
+		<link rel="manifest" href={url("/site.webmanifest")} />
 
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE}}>
-			const storedTheme = localStorage.getItem('theme');
-			const theme = [LIGHT_MODE, DARK_MODE, AUTO_MODE].includes(storedTheme) ? storedTheme : DEFAULT_THEME;
+		<script is:inline define:vars={{ DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE }}>
+			const storedTheme = localStorage.getItem("theme");
+			const theme = [LIGHT_MODE, DARK_MODE, AUTO_MODE].includes(storedTheme)
+				? storedTheme
+				: DEFAULT_THEME;
 			document.documentElement.dataset.themeMode = theme;
 			switch (theme) {
 				case LIGHT_MODE:
-					document.documentElement.classList.remove('dark');
-					break
+					document.documentElement.classList.remove("dark");
+					break;
 				case DARK_MODE:
-					document.documentElement.classList.add('dark');
-					break
+					document.documentElement.classList.add("dark");
+					break;
 				case AUTO_MODE:
-					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-						document.documentElement.classList.add('dark');
+					if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+						document.documentElement.classList.add("dark");
 					} else {
-						document.documentElement.classList.remove('dark');
+						document.documentElement.classList.remove("dark");
 					}
 			}
 		</script>
-		<style define:vars={{
-			hue: configHue,
-			'page-width': `${PAGE_WIDTH}rem`,
-		}}></style>
+		<style
+			define:vars={{
+				hue: configHue,
+				"page-width": `${PAGE_WIDTH}rem`,
+			}}
+		></style>
 		<style is:inline>
 			img {
 				display: block;
@@ -130,13 +131,23 @@ const siteLang = lang.replace("_", "-");
 
 		<slot name="head"></slot>
 
-		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
-		
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={profileConfig.name}
+			href={`${Astro.site}rss.xml`}
+		/>
+
 		<!-- Performance Optimizations -->
-		<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+		<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
 
 		<!-- Google tag (gtag.js) -->
-		<script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-V4WEXSY81M"></script>
+		<script
+			is:inline
+			type="text/partytown"
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-V4WEXSY81M"
+		></script>
 		<script is:inline type="text/partytown">
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
@@ -149,24 +160,24 @@ const siteLang = lang.replace("_", "-");
 	</head>
 	<body class="min-h-screen">
 		<slot />
-
 	</body>
 </html>
 
 <script>
-import { applyThemeToDocument, getStoredTheme } from "../utils/setting-utils";
+	import { applyThemeToDocument, getStoredTheme } from "../utils/setting-utils";
 
-applyThemeToDocument(getStoredTheme());
+	applyThemeToDocument(getStoredTheme());
 
-document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Node)) return;
-    for (const [panelId, ...toggleIds] of [
-        ["nav-menu-panel", "nav-menu-switch"],
-        ["search-panel", "search-bar", "search-switch"],
-    ]) {
-        if ([panelId, ...toggleIds].some((id) => document.getElementById(id)?.contains(target))) continue;
-        document.getElementById(panelId)?.classList.add("float-panel-closed");
-    }
-});
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Node)) return;
+		for (const [panelId, ...toggleIds] of [
+			["nav-menu-panel", "nav-menu-switch"],
+			["search-panel", "search-bar", "search-switch"],
+		]) {
+			if ([panelId, ...toggleIds].some((id) => document.getElementById(id)?.contains(target)))
+				continue;
+			document.getElementById(panelId)?.classList.add("float-panel-closed");
+		}
+	});
 </script>
