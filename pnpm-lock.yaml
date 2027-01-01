@@ -225,11 +225,11 @@ importers:
         specifier: ^2.0.0
         version: 2.1.1
       astro:
-        specifier: 7.5.4
-        version: 7.5.4(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 7.5.5
+        version: 7.5.5(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       astro-expressive-code:
         specifier: ^0.44.0
-        version: 0.44.4(astro@7.5.4(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.44.4(astro@7.5.5(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro-icon:
         specifier: ^1.1.5
         version: 1.2.0
@@ -1816,8 +1816,8 @@ packages:
     resolution: {integrity: sha512-0848V2WZuTPhqGSqLeZimLJZ5wmamMtWYzvA2kvg8s2DrUPZ3/nrTcHJWN0eJHt62jy7uvNxgTNiUJGIr7JNxg==}
     engines: {node: '>=22.12.0'}
 
-  astro@7.5.4:
-    resolution: {integrity: sha512-q+je61ewsDfRQDfDWuK2SUetcvRPvmu93o8w89wuk7NePVxePsj9bthwViUsTmeLIdJ3rtBiPu8sAPdx/fGdaw==}
+  astro@7.5.5:
+    resolution: {integrity: sha512-vPxGQhnruSR17WgLkh49xVuyiJsj6FIhF/QYocqws2H4yK1I5td9LVAUOeVPORxXkw7s4qtsnzr9n7IXk6vgsw==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -4807,9 +4807,9 @@ snapshots:
 
   astring@1.9.0: {}
 
-  astro-expressive-code@0.44.4(astro@7.5.4(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
+  astro-expressive-code@0.44.4(astro@7.5.5(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      astro: 7.5.4(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.5.5(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       rehype-expressive-code: 0.44.4
       url-extras: 0.1.0
 
@@ -4819,7 +4819,7 @@ snapshots:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.4
 
-  astro@7.5.4(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.5.5(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
